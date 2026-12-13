@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /apply/success
+
+Sitemap: https://pillarsoffirebiblecollege.org/sitemap.xml

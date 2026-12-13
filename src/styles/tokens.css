@@ -1,0 +1,45 @@
+:root {
+  color-scheme: light;
+
+  /* Brand Palette: Primary Blue, Red Accent, Very Light Blue Background */
+  --color-bg-canvas: #f4f8ff;        /* 60% Very light blue (white shade of blue) */
+  --color-bg-surface: #ffffff;       /* Crisp card / panel surface */
+  --color-bg-subtle: #eaf1fe;        /* Soft light-blue structural band */
+  --color-bg-navy: #0c1f4d;          /* Deep institutional royal navy */
+  --color-bg-navy-deep: #071436;     /* Footer / dark contrast section */
+
+  --color-primary: #1d4ed8;          /* Primary Blue */
+  --color-primary-hover: #1e40af;
+  --color-primary-tint: #dbeafe;
+
+  --color-accent: #dc2626;           /* Accent Red */
+  --color-accent-hover: #b91c1c;
+  --color-accent-tint: #fee2e2;
+
+  --color-ink: #0f172a;              /* Primary dark text (16.4:1 on #f4f8ff) */
+  --color-ink-muted: #475569;        /* Secondary text (7.1:1 on #f4f8ff) */
+  --color-ink-subtle: #64748b;       /* Muted captions (4.6:1 on #f4f8ff) */
+  --color-ink-inverse: #f8fbff;      /* Text on deep navy */
+
+  --color-border: rgba(29, 78, 216, 0.14);
+  --color-border-strong: rgba(29, 78, 216, 0.28);
+
+  --color-success: #15803d;
+  --color-success-tint: #dcfce7;
+  --color-warning: #b45309;
+  --color-warning-tint: #fef3c7;
+
+  /* Fluid Type Scale */
+  --font-sans: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --text-hero: clamp(2.125rem, 4vw, 3.375rem);
+  --text-h2: clamp(1.625rem, 2.5vw, 2.25rem);
+  --text-h3: clamp(1.25rem, 1.8vw, 1.5rem);
+  --text-body: clamp(1rem, 0.4vw + 0.92rem, 1.0625rem);
+
+  /* Radii & Shadows */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --shadow-card: 0 1px 3px rgba(12, 31, 77, 0.06), 0 8px 24px -8px rgba(12, 31, 77, 0.08);
+  --shadow-elevated: 0 12px 32px -8px rgba(12, 31, 77, 0.14);
+}

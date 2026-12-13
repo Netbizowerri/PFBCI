@@ -1,0 +1,6 @@
+{
+  "name": "Pillars of Fire Bible College International",
+  "description": "Official admissions and programmes portal for Pillars of Fire Bible College International (PFBCI), Lagos, Nigeria — online and on-campus ministerial training.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

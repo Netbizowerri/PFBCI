@@ -1,11 +1,53 @@
-<div align="center">
+# Pillars of Fire Bible College International (PFBCI) Website
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Official marketing, programmes catalogue, and online admissions portal for **Pillars of Fire Bible College International**, Egan Igando, Lagos, Nigeria.
 
-  <h1>Built with AI Studio</h2>
+## Tech Stack
+- **React 19** + **TypeScript** (strict) + **Vite**
+- **React Router** (`createBrowserRouter` + `RouterProvider`, lazy-loaded routes)
+- **Tailwind CSS v4** with CSS custom properties (`src/styles/tokens.css`)
+- **Poppins** self-hosted via `@fontsource/poppins`
+- **Zod** validation + React 19 `useActionState` / `useFormStatus` posting to **Formspree**
+- **Motion** (`motion/react`) respecting `prefers-reduced-motion`
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## Local Setup
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+```bash
+npm install
+cp .env.example .env
+npm run dev
+```
 
-</div>
+Open `http://localhost:3000`.
+
+### Scripts
+- `npm run dev` — Start local Vite dev server on port 3000
+- `npm run lint` — TypeScript strict type-checking (`tsc --noEmit`)
+- `npm run build` — Generates `public/sitemap.xml` from `src/content/programs.ts` and builds `dist/`
+
+## Formspree Configuration
+Create five forms in your [Formspree](https://formspree.io) dashboard and add their URLs to `.env`:
+- `VITE_FORMSPREE_APPLY` — Multi-step application (`/apply`)
+- `VITE_FORMSPREE_CONTACT` — General enquiry (`/contact`)
+- `VITE_FORMSPREE_PAYMENT` — Bank transfer confirmation (`/fees-and-payment`)
+- `VITE_FORMSPREE_CERTIFICATE` — Affiliated certificate request (`/request-certificate`)
+- `VITE_FORMSPREE_NEWSLETTER` — Footer admissions updates
+
+In the Formspree dashboard for each form:
+1. Enable spam filtering / reCAPTCHA.
+2. Configure the auto-reply email to applicants/enquirers.
+3. Set notification recipients to the PFBCI Admissions Office email.
+
+## Content Editing Guide
+All website copy is stored in typed modules under `src/content/`:
+- `src/content/site.ts` — Identity, vision, mission, motto, CAC/ICAN details, Providus Bank account, contact info, admissions & online learning copy
+- `src/content/programs.ts` — All 34 programmes, level metadata, durations, outcomes, and optional `tuitionNGN`
+- `src/content/leadership.ts` — President's welcome address and leadership profiles
+- `src/content/affiliations.ts` — Partner universities and official representations
+- `src/content/faq.ts` — Categorised FAQ entries
+
+Adding a programme to `PROGRAMS` in `src/content/programs.ts` automatically creates its `/programs/:slug` page and adds it to `public/sitemap.xml` on build.
+
+## Deployment
+- **Vercel:** Included `vercel.json` rewrites all routes to `/index.html`. Add `VITE_*` variables in Vercel Project Settings.
+- **cPanel / Apache:** Upload the contents of `dist/` (which includes `public/.htaccess` and `sitemap.xml`) to `public_html/`.

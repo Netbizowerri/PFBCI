@@ -1,0 +1,137 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-bg-canvas);
+    color: var(--color-ink);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.65;
+    background-color: var(--color-bg-canvas);
+    color: var(--color-ink);
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-sans);
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+
+  :where(a:any-link, button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+  }
+
+  :where(h1, h2, h3, h4, main, [tabindex="-1"]):is(:focus, :focus-visible) {
+    outline: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Visually hidden utility keeping skip-links accessible on focus */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Native <details> accordion styling following Modern Web Guidance */
+.mwg-accordion details {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-surface);
+  transition: border-color 180ms ease;
+}
+
+.mwg-accordion details:hover {
+  border-color: var(--color-border-strong);
+}
+
+.mwg-accordion summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.125rem 1.25rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  cursor: pointer;
+  min-height: 48px;
+}
+
+.mwg-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.mwg-accordion summary::before {
+  content: "";
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  flex-shrink: 0;
+  background-color: var(--color-primary);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat center / contain;
+  rotate: -90deg;
+  transition: rotate 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mwg-accordion details[open] > summary::before {
+  rotate: 0deg;
+  background-color: var(--color-accent);
+}
+
+.mwg-accordion details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.mwg-accordion details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mwg-accordion details::details-content {
+    transition: block-size 260ms ease-in-out, content-visibility 260ms allow-discrete;
+  }
+}
+
+.mwg-accordion-body {
+  padding: 0 1.25rem 1.25rem 3.125rem;
+  color: var(--color-ink-muted);
+}
+
+/* Tabular figures helper for numbers and tables */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Container queries support for programme cards */
+.program-card-container {
+  container-type: inline-size;
+}
