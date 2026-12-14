@@ -580,4 +580,154 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     src: 'https://i.ibb.co/ZRzPqVdg/Whats-App-Image-2026-12-14-at-9-34-48-AM.jpg',
     alt: 'Graduates in blue gowns standing in line beside seated faculty',
   },
+  {
+    id: 'graduates-blue-yellow-seated-hall',
+    title: 'Graduates in Blue and Yellow Gowns Seated',
+    category: 'Convocation Ceremony',
+    locationLabel: CONVOCATION,
+    caption:
+      'Graduates in blue and yellow academic gowns fill the decorated convocation hall during the ceremony.',
+    src: 'https://i.ibb.co/j9TYWQhp/Whats-App-Image-2026-12-14-at-9-56-45-AM-1.jpg',
+    alt: 'Graduates in blue and yellow gowns seated in the decorated PFBCI convocation hall',
+  },
+  {
+    id: 'graduating-class-seated-ceremony',
+    title: 'Graduating Class Seated for the Ceremony',
+    category: 'Convocation Ceremony',
+    locationLabel: CONVOCATION,
+    caption:
+      'A wide view of the graduating class seated in their blue and yellow gowns during the ceremony.',
+    src: 'https://i.ibb.co/gLzJsFk9/Whats-App-Image-2026-12-14-at-9-56-45-AM-2.jpg',
+    alt: 'Graduating class in blue and yellow gowns seated at the convocation ceremony',
+  },
+  {
+    id: 'rector-addresses-graduates',
+    title: 'Rector Addresses the Graduates',
+    category: 'Convocation Ceremony',
+    locationLabel: CONVOCATION,
+    caption:
+      'The Rector speaks into a microphone while addressing the graduating class.',
+    src: 'https://i.ibb.co/bRHTQVT9/Whats-App-Image-2026-12-14-at-9-56-45-AM-3.jpg',
+    alt: 'The Rector in academic regalia speaking into a microphone at the convocation',
+  },
+  {
+    id: 'dignitaries-presentation-table',
+    title: 'Dignitaries at the Presentation Table',
+    category: 'Faculty & Guests',
+    locationLabel: CONVOCATION,
+    caption:
+      'Robed dignitaries and guests stand behind the presentation table with documents and awards.',
+    src: 'https://i.ibb.co/ZRhkNWdf/Whats-App-Image-2026-12-14-at-9-56-45-AM.jpg',
+    alt: 'Robed dignitaries and guests standing behind a convocation presentation table',
+  },
+  {
+    id: 'certificate-presented-to-graduate',
+    title: 'Certificate Presented to a Graduate',
+    category: 'Graduates & Certificates',
+    locationLabel: CONVOCATION,
+    caption:
+      'The Rector presents a certificate to a graduating minister dressed in blue and yellow gowns.',
+    src: 'https://i.ibb.co/0RtTKv8h/Whats-App-Image-2026-12-14-at-9-56-46-AM-1.jpg',
+    alt: 'The Rector presenting a certificate to a graduate in blue and yellow academic dress',
+  },
+  {
+    id: 'guest-speaker-at-podium',
+    title: 'Guest Speaker at the Podium',
+    category: 'Convocation Ceremony',
+    locationLabel: CONVOCATION,
+    caption:
+      'A guest speaker in a blue suit addresses the convocation from the podium.',
+    src: 'https://i.ibb.co/WWv1Xz5n/Whats-App-Image-2026-12-14-at-9-56-46-AM-2.jpg',
+    alt: 'A guest speaker in a blue suit addressing the convocation from a podium',
+  },
+  {
+    id: 'rector-speaking-at-table',
+    title: 'Rector Speaking at the Presentation Table',
+    category: 'Convocation Ceremony',
+    locationLabel: CONVOCATION,
+    caption:
+      'The Rector addresses the congregation from the presentation table during the ceremony.',
+    src: 'https://i.ibb.co/7dNT2h10/Whats-App-Image-2026-12-14-at-9-56-46-AM.jpg',
+    alt: 'The Rector in academic regalia speaking at the convocation presentation table',
+  },
+  {
+    id: 'certificate-presentation-blue-yellow',
+    title: 'Certificate Presentation in Blue and Yellow',
+    category: 'Graduates & Certificates',
+    locationLabel: CONVOCATION,
+    caption:
+      'A graduate in blue and yellow academic dress receives a certificate from the Rector.',
+    src: 'https://i.ibb.co/b5NHfcgv/Whats-App-Image-2026-12-14-at-9-56-47-AM-1.jpg',
+    alt: 'A graduate in blue and yellow gowns receiving a certificate from the Rector',
+  },
+  {
+    id: 'framed-award-presentation',
+    title: 'Framed Award Presentation',
+    category: 'Graduates & Certificates',
+    locationLabel: CONVOCATION,
+    caption:
+      'Two robed men hold a framed award together in front of the PFBCI convocation banner.',
+    src: 'https://i.ibb.co/Qv1pPyyW/Whats-App-Image-2026-12-14-at-9-56-47-AM-2.jpg',
+    alt: 'Two robed men holding a framed award in front of the PFBCI banner',
+  },
+  {
+    id: 'graduate-with-framed-award',
+    title: 'Graduate With Framed Award',
+    category: 'Graduates & Certificates',
+    locationLabel: CONVOCATION,
+    caption:
+      'A graduate holds a framed award alongside the Rector at the convocation.',
+    src: 'https://i.ibb.co/nsgYCW6p/Whats-App-Image-2026-12-14-at-9-56-47-AM-3.jpg',
+    alt: 'A graduate holding a framed award beside the Rector at the convocation',
+  },
+  {
+    id: 'wide-view-seated-graduates',
+    title: 'Wide View of Seated Graduates',
+    category: 'Convocation Ceremony',
+    locationLabel: CONVOCATION,
+    caption:
+      'A wide view captures the graduating class seated in their gowns inside the hall.',
+    src: 'https://i.ibb.co/WNSNMMn1/Whats-App-Image-2026-12-14-at-9-56-47-AM.jpg',
+    alt: 'Wide view of graduates in blue and yellow gowns seated inside the convocation hall',
+  },
+  {
+    id: 'framed-certificate-presentation-rector',
+    title: 'Framed Certificate Presentation by the Rector',
+    category: 'Graduates & Certificates',
+    locationLabel: CONVOCATION,
+    caption:
+      'The Rector hands a framed certificate to a graduating minister during the ceremony.',
+    src: 'https://i.ibb.co/Vp9xqwgw/Whats-App-Image-2026-12-14-at-9-56-48-AM-1.jpg',
+    alt: 'The Rector presenting a framed certificate to a graduate at the convocation',
+  },
+  {
+    id: 'award-gift-presentation',
+    title: 'Award and Gift Presentation',
+    category: 'Graduates & Certificates',
+    locationLabel: CONVOCATION,
+    caption:
+      'The Rector presents a wrapped award to a graduate during the convocation presentation.',
+    src: 'https://i.ibb.co/KnBkHny/Whats-App-Image-2026-12-14-at-9-56-48-AM-2.jpg',
+    alt: 'The Rector presenting a wrapped award to a graduate during the convocation',
+  },
+  {
+    id: 'rector-with-visiting-guest',
+    title: 'Rector With a Visiting Guest',
+    category: 'Faculty & Guests',
+    locationLabel: CONVOCATION,
+    caption:
+      'The Rector stands with a visiting guest in front of the PFBCI convocation banner.',
+    src: 'https://i.ibb.co/Z4c7nNN/Whats-App-Image-2026-12-14-at-9-56-48-AM-3.jpg',
+    alt: 'The Rector standing with a visiting guest in front of the PFBCI convocation banner',
+  },
+  {
+    id: 'award-presented-to-graduate',
+    title: 'Award Presented to a Graduate',
+    category: 'Graduates & Certificates',
+    locationLabel: CONVOCATION,
+    caption:
+      'The Rector presents a framed award to a graduate in blue and yellow academic dress.',
+    src: 'https://i.ibb.co/3yMZ7Fdy/Whats-App-Image-2026-12-14-at-9-56-48-AM.jpg',
+    alt: 'The Rector presenting a framed award to a graduate in blue and yellow gowns',
+  },
 ];
