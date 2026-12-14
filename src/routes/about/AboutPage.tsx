@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { User } from 'lucide-react';
+import { Award, User } from 'lucide-react';
 import { SITE_CONFIG } from '@/src/content/site';
 import { GOVERNING_COUNCIL } from '@/src/content/leadership';
 import { AFFILIATIONS_CONTENT } from '@/src/content/affiliations';
@@ -205,6 +205,35 @@ export function Component() {
             </a>
           </Card>
         </div>
+
+        <Card
+          padding="lg"
+          pattern="dark"
+          className="mt-8 bg-[var(--color-bg-navy)] text-white border-white/10"
+        >
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="max-w-2xl">
+              <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-red-300">
+                <Award className="size-4 shrink-0" aria-hidden="true" />
+                <span>{SITE_CONFIG.honoraryAward.eyebrow}</span>
+              </p>
+              <h2 className="mt-2 text-xl sm:text-2xl font-bold text-white leading-snug">
+                {SITE_CONFIG.honoraryAward.title}
+              </h2>
+              <p className="mt-2.5 text-sm sm:text-base text-blue-100/90 leading-relaxed">
+                {SITE_CONFIG.honoraryAward.statement}
+              </p>
+            </div>
+            <LinkButton
+              to="/honorary-awards"
+              variant="accent"
+              size="lg"
+              className="self-start md:self-center"
+            >
+              Explore Awards &amp; Inductions
+            </LinkButton>
+          </div>
+        </Card>
       </PageSection>
     </>
   );

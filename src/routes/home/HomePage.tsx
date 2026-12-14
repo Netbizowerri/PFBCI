@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, BookOpen, Camera, CheckCircle2, PlayCircle } from 'lucide-react';
+import { ArrowRight, Award, BookOpen, Camera, CheckCircle2, PlayCircle } from 'lucide-react';
 import { SITE_CONFIG } from '@/src/content/site';
 import { ACTIVE_LEVELS, PROGRAMS, type Level } from '@/src/content/programs';
 import { PRESIDENT_SPEECH } from '@/src/content/leadership';
@@ -363,6 +363,36 @@ export function Component() {
               </li>
             ))}
           </ul>
+
+          <Card
+            padding="lg"
+            pattern="dark"
+            className="mt-8 bg-[var(--color-bg-navy)] text-white border-white/10"
+          >
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div className="max-w-3xl">
+                <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-red-300">
+                  <Award className="size-4 shrink-0" aria-hidden="true" />
+                  <span>{SITE_CONFIG.honoraryAward.eyebrow}</span>
+                </p>
+                <h3 className="mt-2 text-xl sm:text-2xl font-bold text-white leading-snug">
+                  {SITE_CONFIG.honoraryAward.title}
+                </h3>
+                <p className="mt-2.5 text-sm sm:text-base text-blue-100/90 leading-relaxed">
+                  {SITE_CONFIG.honoraryAward.statement}
+                </p>
+              </div>
+              <LinkButton
+                to="/honorary-awards"
+                variant="accent"
+                size="lg"
+                className="self-start lg:self-center"
+              >
+                <span>Explore Awards &amp; Inductions</span>
+                <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+              </LinkButton>
+            </div>
+          </Card>
         </Reveal>
       </PageSection>
 

@@ -43,6 +43,7 @@ const MOBILE_NAV_LINKS = [
   { label: 'PFBCI Videos', to: '/videos' },
   { label: 'PFBCI Gallery', to: '/gallery' },
   { label: 'Affiliations', to: '/affiliations' },
+  { label: 'Honorary Awards & Inductions', to: '/honorary-awards' },
   { label: 'Fees & Payment', to: '/fees-and-payment' },
   { label: 'Request Certificate', to: '/request-certificate' },
   { label: 'FAQ', to: '/faq' },

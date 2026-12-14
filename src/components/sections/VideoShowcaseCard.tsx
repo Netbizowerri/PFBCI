@@ -22,10 +22,24 @@ export function VideoShowcaseCard({
     });
   };
 
+  const embedSrc =
+    video.embedUrl ||
+    (video.videoUrl.includes('player.cloudinary.com/embed') ? video.videoUrl : null);
+
   return (
     <article className="group flex flex-col overflow-hidden rounded-2xl bg-white border border-[var(--color-border)] shadow-[var(--shadow-card)] transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[var(--color-primary)] hover:shadow-[var(--shadow-elevated)]">
       <div className="relative aspect-video w-full overflow-hidden bg-[var(--color-bg-navy-deep)]">
-        {!hasError ? (
+        {embedSrc ? (
+          <iframe
+            src={embedSrc}
+            title={video.title}
+            allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+            allowFullScreen
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            className="h-full w-full border-0"
+          />
+        ) : !hasError ? (
           <video
             ref={videoRef}
             src={`${video.videoUrl}#t=0.2`}
@@ -53,7 +67,7 @@ export function VideoShowcaseCard({
           </div>
         )}
 
-        {!isPlaying && !hasError ? (
+        {!embedSrc && !isPlaying && !hasError ? (
           <button
             type="button"
             onClick={handleStartPlayback}

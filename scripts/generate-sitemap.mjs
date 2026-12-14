@@ -14,6 +14,7 @@ const staticRoutes = [
   '/admissions',
   '/apply',
   '/affiliations',
+  '/honorary-awards',
   '/fees-and-payment',
   '/online-learning',
   '/videos',

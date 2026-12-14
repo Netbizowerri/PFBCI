@@ -341,6 +341,32 @@ export const PROGRAMS: Program[] = [
     entryRequirements: LEVEL_META.bachelor.generalEntry,
     sampleCourses: makeSampleCourses('Cross-Cultural Missiology & Church Multiplication', 'bachelor'),
   },
+  {
+    slug: 'bachelor-christian-entrepreneurship-and-management',
+    title: 'Bachelor in Christian Entrepreneurship and Management (CEM)',
+    shortTitle: 'Christian Entrepreneurship & Management (CEM)',
+    level: 'bachelor',
+    durationMonths: 8,
+    mode: ['online', 'on-campus'],
+    summary:
+      'Equips believers and bi-vocational ministers to build ethical Kingdom enterprises, steward resources wisely, and integrate Christian faith with sustainable venture management.',
+    outcomes: makeOutcomes('Christian Entrepreneurship and Management', 'Bachelor'),
+    entryRequirements: LEVEL_META.bachelor.generalEntry,
+    sampleCourses: makeSampleCourses('Kingdom Enterprise & Ethical Management', 'bachelor'),
+  },
+  {
+    slug: 'bachelor-human-resource-management',
+    title: 'Bachelor in Human Resource Management (HRM)',
+    shortTitle: 'Human Resource Management (HRM)',
+    level: 'bachelor',
+    durationMonths: 8,
+    mode: ['online', 'on-campus'],
+    summary:
+      'Develops practical competence in recruitment, volunteer and staff coordination, performance care, and Christ-centred people stewardship for churches and organisations.',
+    outcomes: makeOutcomes('Human Resource Management', 'Bachelor'),
+    entryRequirements: LEVEL_META.bachelor.generalEntry,
+    sampleCourses: makeSampleCourses('People Stewardship & Personnel Operations', 'bachelor'),
+  },
 
   // MASTER'S (10 months)
   {
@@ -435,6 +461,32 @@ export const PROGRAMS: Program[] = [
     entryRequirements: LEVEL_META.masters.generalEntry,
     sampleCourses: makeSampleCourses('Organisational Leadership in Christian Ministry', 'masters'),
   },
+  {
+    slug: 'masters-christian-entrepreneurship-and-management',
+    title: "Master's in Christian Entrepreneurship and Management (CEM)",
+    shortTitle: 'Christian Entrepreneurship & Management (CEM)',
+    level: 'masters',
+    durationMonths: 10,
+    mode: ['online', 'on-campus'],
+    summary:
+      'Advances strategic enterprise design, faith-driven social impact, financial stewardship, and principled organisational leadership for ministry and marketplace pioneers.',
+    outcomes: makeOutcomes('Christian Entrepreneurship and Management', "Master's"),
+    entryRequirements: LEVEL_META.masters.generalEntry,
+    sampleCourses: makeSampleCourses('Strategic Kingdom Entrepreneurship & Finance', 'masters'),
+  },
+  {
+    slug: 'masters-human-resource-management',
+    title: "Master's in Human Resource Management (HRM)",
+    shortTitle: 'Human Resource Management (HRM)',
+    level: 'masters',
+    durationMonths: 10,
+    mode: ['online', 'on-campus'],
+    summary:
+      'Equips senior administrators and HR practitioners with organisational behaviour, conflict resolution, workforce development, and ethical leadership frameworks.',
+    outcomes: makeOutcomes('Human Resource Management', "Master's"),
+    entryRequirements: LEVEL_META.masters.generalEntry,
+    sampleCourses: makeSampleCourses('Strategic Talent Care & Organisational Culture', 'masters'),
+  },
 
   // DOCTORATE (1 year / 12 months)
   {
@@ -515,6 +567,32 @@ export const PROGRAMS: Program[] = [
     outcomes: makeOutcomes('Guidance and Counselling in Christian Education', 'Doctorate'),
     entryRequirements: LEVEL_META.doctorate.generalEntry,
     sampleCourses: makeSampleCourses('Clinical Pastoral Care & Educational Direction', 'doctorate'),
+  },
+  {
+    slug: 'doctorate-christian-entrepreneurship-and-management',
+    title: 'Doctorate in Christian Entrepreneurship and Management (CEM)',
+    shortTitle: 'Christian Entrepreneurship & Management (CEM)',
+    level: 'doctorate',
+    durationMonths: 12,
+    mode: ['online', 'on-campus'],
+    summary:
+      'Senior executive doctorate empowering ministry founders and Christian business leaders to scale mission-aligned enterprises and community transformation initiatives.',
+    outcomes: makeOutcomes('Christian Entrepreneurship and Management', 'Doctorate'),
+    entryRequirements: LEVEL_META.doctorate.generalEntry,
+    sampleCourses: makeSampleCourses('Executive Kingdom Enterprise & Governance', 'doctorate'),
+  },
+  {
+    slug: 'doctorate-human-resource-management',
+    title: 'Doctorate in Human Resource Management (HRM)',
+    shortTitle: 'Human Resource Management (HRM)',
+    level: 'doctorate',
+    durationMonths: 12,
+    mode: ['online', 'on-campus'],
+    summary:
+      'Prepares executive directors and institutional leaders to lead multi-site people strategy, governance ethics, and transformational staff development.',
+    outcomes: makeOutcomes('Human Resource Management', 'Doctorate'),
+    entryRequirements: LEVEL_META.doctorate.generalEntry,
+    sampleCourses: makeSampleCourses('Executive People Strategy & Institutional Ethics', 'doctorate'),
   },
 
   // PHD (1 year / 12 months)
@@ -622,6 +700,32 @@ export const PROGRAMS: Program[] = [
     outcomes: makeOutcomes('Theology Scholarship', 'PhD'),
     entryRequirements: LEVEL_META.phd.generalEntry,
     sampleCourses: makeSampleCourses('Doctoral Thesis in Systematic & Biblical Theology', 'phd'),
+  },
+  {
+    slug: 'phd-christian-entrepreneurship-and-management',
+    title: 'PhD in Christian Entrepreneurship and Management (CEM)',
+    shortTitle: 'Christian Entrepreneurship & Management (CEM)',
+    level: 'phd',
+    durationMonths: 12,
+    mode: ['online', 'on-campus'],
+    summary:
+      'Doctoral research programme examining Biblical economic ethics, Kingdom enterprise sustainability, and faith-based socio-economic transformation.',
+    outcomes: makeOutcomes('Christian Entrepreneurship and Management Research', 'PhD'),
+    entryRequirements: LEVEL_META.phd.generalEntry,
+    sampleCourses: makeSampleCourses('Doctoral Research in Christian Entrepreneurship & Stewardship', 'phd'),
+  },
+  {
+    slug: 'phd-human-resource-management',
+    title: 'PhD in Human Resource Management (HRM)',
+    shortTitle: 'Human Resource Management (HRM)',
+    level: 'phd',
+    durationMonths: 12,
+    mode: ['online', 'on-campus'],
+    summary:
+      'Advances original scholarly research into servant leadership, ethical human capital stewardship, and organisational health across faith and secular workplaces.',
+    outcomes: makeOutcomes('Human Resource Management Research', 'PhD'),
+    entryRequirements: LEVEL_META.phd.generalEntry,
+    sampleCourses: makeSampleCourses('Doctoral Research in Human Resource & People Leadership', 'phd'),
   },
 ];
 

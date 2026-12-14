@@ -48,6 +48,10 @@ export const router = createBrowserRouter([
         lazy: () => import('@/src/routes/affiliations/AffiliationsPage'),
       },
       {
+        path: 'honorary-awards',
+        lazy: () => import('@/src/routes/honorary-awards/HonoraryAwardsPage'),
+      },
+      {
         path: 'fees-and-payment',
         lazy: () => import('@/src/routes/fees-and-payment/FeesAndPaymentPage'),
       },

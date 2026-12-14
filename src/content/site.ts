@@ -54,6 +54,63 @@ export const SITE_CONFIG = {
       'Study to shew thyself approved unto God, a workman that needeth not to be ashamed, rightly dividing the word of truth.',
     reference: '2 Timothy 2:15',
   },
+  honoraryAward: {
+    eyebrow: 'Honorary Recognition',
+    title: 'Honorary Award & Induction Available',
+    statement:
+      'We honour worthy and well-deserved ministers of God alongside distinguished sons and daughters of society whose lives and service have made lasting impact.',
+    note: 'Nominations and enquiries for PFBCI Honorary Awards and Inductions are reviewed by the College Governing Council through the Admissions & Administration Office.',
+    tracks: [
+      {
+        title: 'Worthy & Well-Deserved Ministers of God',
+        subtitle: 'Pastoral, Apostolic & Kingdom Service',
+        description:
+          'Recognising faithful pastors, bishops, evangelists, missionaries, church planters, and Christian educators whose ministry, doctrine, and stewardship have strengthened the Body of Christ.',
+        highlights: [
+          'Demonstrated longevity and integrity in Christian ministry',
+          'Measurable impact in discipleship, missions, or church leadership',
+          'Verifiable endorsement and pastoral testimony of godly character',
+        ],
+      },
+      {
+        title: 'Distinguished Sons & Daughters of Society',
+        subtitle: 'Civic Leadership, Philanthropy & Social Impact',
+        description:
+          'Honouring exemplary Christian professionals, community builders, educators, and humanitarians whose public service, enterprise, and generosity uplift society.',
+        highlights: [
+          'Proven record of ethical leadership and public or community impact',
+          'Service to faith-based institutions, education, or humanitarian causes',
+          'Endorsement from recognised ecclesiastical or community leaders',
+        ],
+      },
+    ],
+    processSteps: [
+      {
+        step: '01',
+        title: 'Submit Nomination or Enquiry',
+        description:
+          'Provide nominee details, ministerial or civic biography, and verifiable impact summary using the nomination form or Admissions Office email.',
+      },
+      {
+        step: '02',
+        title: 'Governing Council Review',
+        description:
+          'The College Governing Council evaluates character, years of service, and measurable Kingdom or societal impact.',
+      },
+      {
+        step: '03',
+        title: 'Official Invitation & Documentation',
+        description:
+          'Approved honourees receive formal invitation correspondence, ceremony schedule, and academic regalia guidance.',
+      },
+      {
+        step: '04',
+        title: 'Conferment & Induction Ceremony',
+        description:
+          'Formal presentation of honorary recognition and fellowship induction during PFBCI Convocation in Lagos or coordinated cohorts.',
+      },
+    ],
+  },
   aboutOverview: [
     'Pillars of Fire Bible College International (PFBCI) is a Christ-centred theological and ministerial training institution headquartered in Egan Igando, Lagos, Nigeria. Established to equip believers, pastors, church workers, and emerging leaders, the college delivers sound Biblical scholarship alongside practical ministerial formation.',
     'Through both structured on-campus cohorts in Lagos and flexible live and guided online study for Nigerian and diaspora learners, PFBCI has bred and graduated hundreds of ministers now serving across congregations, missions, and Christian organisations worldwide.',
@@ -274,6 +331,7 @@ export const SITE_CONFIG = {
     { label: 'All Programmes', to: '/programs' },
     { label: 'Admissions Guide', to: '/admissions' },
     { label: 'Online Learning', to: '/online-learning' },
+    { label: 'Honorary Awards & Inductions', to: '/honorary-awards' },
     { label: 'PFBCI Videos', to: '/videos' },
     { label: 'PFBCI Gallery', to: '/gallery' },
     { label: 'Affiliations', to: '/affiliations' },

@@ -1,11 +1,13 @@
 import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Search, X } from 'lucide-react';
+import { Award, Search, X } from 'lucide-react';
 import { ACTIVE_LEVELS, LEVEL_META, PROGRAMS, type Level } from '@/src/content/programs';
+import { SITE_CONFIG } from '@/src/content/site';
 import { PageMeta } from '@/src/lib/seo';
 import { PageHero, PageSection } from '@/src/app/PageLayout';
 import { ProgramCard } from '@/src/components/sections/ProgramCard';
-import { Button } from '@/src/components/ui/Button';
+import { Card } from '@/src/components/ui/Card';
+import { Button, LinkButton } from '@/src/components/ui/Button';
 
 type SortOrder = 'level-asc' | 'duration-asc' | 'duration-desc' | 'title-asc';
 
@@ -66,7 +68,7 @@ export function Component() {
     <>
       <PageMeta
         title="Academic Programmes"
-        description="Explore all 34 accredited online and on-campus Diploma, Bachelor, Master's, Doctorate, and PhD programmes at Pillars of Fire Bible College International."
+        description={`Explore all ${PROGRAMS.length} accredited online and on-campus Diploma, Bachelor, Master's, Doctorate, and PhD programmes at Pillars of Fire Bible College International.`}
         path="/programs"
       />
 
@@ -218,6 +220,35 @@ export function Component() {
             </div>
           </div>
         )}
+
+        <Card
+          padding="lg"
+          pattern="dark"
+          className="mt-12 bg-[var(--color-bg-navy)] text-white border-white/10"
+        >
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="max-w-2xl">
+              <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-red-300">
+                <Award className="size-4 shrink-0" aria-hidden="true" />
+                <span>{SITE_CONFIG.honoraryAward.eyebrow}</span>
+              </p>
+              <h2 className="mt-2 text-xl sm:text-2xl font-bold text-white leading-snug">
+                {SITE_CONFIG.honoraryAward.title}
+              </h2>
+              <p className="mt-2.5 text-sm sm:text-base text-blue-100/90 leading-relaxed">
+                {SITE_CONFIG.honoraryAward.statement}
+              </p>
+            </div>
+            <LinkButton
+              to="/honorary-awards"
+              variant="accent"
+              size="lg"
+              className="self-start md:self-center"
+            >
+              Explore Awards &amp; Inductions
+            </LinkButton>
+          </div>
+        </Card>
       </PageSection>
     </>
   );

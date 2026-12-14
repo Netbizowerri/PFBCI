@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { AlertCircle, CheckCircle2, ExternalLink, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { SITE_CONFIG } from '@/src/content/site';
 import { contactSchema, type ContactFormValues } from '@/src/forms/schemas';
@@ -12,6 +13,7 @@ import { HoneypotField, SelectField, TextareaField, TextField } from '@/src/comp
 
 const SUBJECT_OPTIONS = [
   'Programme & Admissions Enquiry',
+  'Honorary Award & Induction',
   'Tuition Fees & Payment Schedule',
   'Online & Diaspora Study',
   'Church / Group Sponsorship',
@@ -20,11 +22,18 @@ const SUBJECT_OPTIONS = [
 ];
 
 export function Component() {
+  const [searchParams] = useSearchParams();
+  const requestedSubject = searchParams.get('subject');
+  const initialSubject =
+    requestedSubject && SUBJECT_OPTIONS.includes(requestedSubject)
+      ? requestedSubject
+      : SUBJECT_OPTIONS[0];
+
   const [values, setValues] = useState<ContactFormValues>({
     name: '',
     email: '',
     phone: '',
-    subject: SUBJECT_OPTIONS[0],
+    subject: initialSubject,
     message: '',
     _gotcha: '',
   });
