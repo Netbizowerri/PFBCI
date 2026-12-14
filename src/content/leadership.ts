@@ -75,6 +75,21 @@ export const GOVERNING_COUNCIL: LeaderProfile[] = [
       'Pastor Mogaji Akin (Ph.D), The Registrar of Pillars of Fire Bible College International',
   },
   {
+    name: 'Prof. Jim Emmanuel',
+    role: 'Director of Academic Affairs',
+    credentials: 'Ph.D',
+    bio: 'Oversees academic program development, faculty appointments, and curriculum quality assurance across all levels of study.',
+    expertise: [
+      'Academic Program Development',
+      'Faculty Appointments & Quality Assurance',
+      'Curriculum Design',
+    ],
+    image:
+      'https://res.cloudinary.com/titznrnk/image/upload/v1797237244/Professor_Jim_Emmanuel_Director_of_Academic_Affairs_1.jpg',
+    imageAlt:
+      'Prof. Jim Emmanuel (Ph.D), Director of Academic Affairs at Pillars of Fire Bible College International',
+  },
+  {
     name: 'Ven. Dr. E. O. Fabusoro',
     role: 'Director of Studies',
     credentials: 'Doctorate',
