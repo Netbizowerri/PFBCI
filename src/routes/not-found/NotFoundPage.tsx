@@ -44,3 +44,5 @@ export function NotFoundView() {
 export function Component() {
   return <NotFoundView />;
 }
+
+export default Component;
