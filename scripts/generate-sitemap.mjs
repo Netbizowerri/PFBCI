@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const siteUrl = (process.env.VITE_SITE_URL || 'https://pillarsoffirebiblecollege.org').replace(/\/$/, '');
+const siteUrl = (process.env.VITE_SITE_URL || 'https://pfbci.org.ng').replace(/\/$/, '');
 const programsSource = fs.readFileSync(path.resolve('src/content/programs.ts'), 'utf8');
 
 const slugMatches = [...programsSource.matchAll(/slug:\s*'([^']+)'/g)].map((m) => m[1]);

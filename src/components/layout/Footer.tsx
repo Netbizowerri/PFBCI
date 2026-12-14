@@ -1,6 +1,6 @@
 import { useId, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { MapPin, Mail, Phone } from 'lucide-react';
+import { MapPin, Mail, Phone, Globe } from 'lucide-react';
 import { SITE_CONFIG } from '@/src/content/site';
 import { ACTIVE_LEVELS } from '@/src/content/programs';
 import { newsletterSchema } from '@/src/forms/schemas';
@@ -75,6 +75,17 @@ export function Footer() {
                 <Phone className="size-4 shrink-0 text-red-400" aria-hidden="true" />
                 <a href={SITE_CONFIG.contact.phoneHref} className="hover:text-white">
                   {SITE_CONFIG.contact.phoneDisplay}
+                </a>
+              </p>
+              <p className="flex items-center gap-2.5">
+                <Globe className="size-4 shrink-0 text-red-400" aria-hidden="true" />
+                <a
+                  href={SITE_CONFIG.siteUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white underline-offset-4 hover:underline break-all"
+                >
+                  {SITE_CONFIG.websiteDisplay}
                 </a>
               </p>
             </div>

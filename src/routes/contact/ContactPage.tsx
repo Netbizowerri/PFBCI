@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { AlertCircle, CheckCircle2, ExternalLink, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { AlertCircle, CheckCircle2, ExternalLink, Globe, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { SITE_CONFIG } from '@/src/content/site';
 import { contactSchema, type ContactFormValues } from '@/src/forms/schemas';
 import { useFormspreeAction, SubmitStatusButton } from '@/src/forms/useFormspree';
@@ -102,6 +102,22 @@ export function Component() {
                       className="mt-0.5 block text-[var(--color-primary)] hover:underline break-all"
                     >
                       {SITE_CONFIG.contact.admissionsEmail}
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3 pt-3 border-t border-[var(--color-border)]">
+                  <Globe className="size-5 shrink-0 text-[var(--color-primary)] mt-0.5" aria-hidden="true" />
+                  <div>
+                    <p className="font-semibold text-[var(--color-ink)]">Website</p>
+                    <a
+                      href={SITE_CONFIG.siteUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-0.5 inline-flex items-center gap-1.5 text-[var(--color-primary)] hover:underline break-all"
+                    >
+                      <span>{SITE_CONFIG.websiteDisplay}</span>
+                      <ExternalLink className="size-3.5 shrink-0" aria-hidden="true" />
                     </a>
                   </div>
                 </div>

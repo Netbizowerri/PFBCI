@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /apply/success
 
-Sitemap: https://pillarsoffirebiblecollege.org/sitemap.xml
+Sitemap: https://pfbci.org.ng/sitemap.xml
