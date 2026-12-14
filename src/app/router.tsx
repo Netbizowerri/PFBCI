@@ -1,16 +1,19 @@
 import { createBrowserRouter } from 'react-router-dom';
 import { RootLayout } from './RootLayout';
 import { RouteErrorBoundary } from './RouteErrorBoundary';
+import { RouteLoadingFallback } from '@/src/components/ui/RouteLoadingFallback';
+import { Component as HomePage } from '@/src/routes/home/HomePage';
 
 export const router = createBrowserRouter([
   {
     path: '/',
     element: <RootLayout />,
     errorElement: <RouteErrorBoundary />,
+    hydrateFallbackElement: <RouteLoadingFallback />,
     children: [
       {
         index: true,
-        lazy: () => import('@/src/routes/home/HomePage'),
+        element: <HomePage />,
       },
       {
         path: 'about',
