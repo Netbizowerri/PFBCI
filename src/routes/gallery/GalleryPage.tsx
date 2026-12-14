@@ -4,7 +4,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Image as ImageIcon,
-  Info,
   Video,
   X,
   ZoomIn,
@@ -17,7 +16,7 @@ import {
 } from '@/src/content/gallery';
 import { PageMeta } from '@/src/lib/seo';
 import { PageHero, PageSection } from '@/src/app/PageLayout';
-import { Card, SectionHeader } from '@/src/components/ui/Card';
+import { SectionHeader } from '@/src/components/ui/Card';
 import { LinkButton } from '@/src/components/ui/Button';
 
 function GalleryImageTile({
@@ -48,6 +47,7 @@ function GalleryImageTile({
           alt={photo.alt}
           loading="lazy"
           decoding="async"
+          referrerPolicy="no-referrer"
           onError={() => setFailed(true)}
           className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06]"
         />
@@ -159,14 +159,14 @@ export function Component() {
     <>
       <PageMeta
         title="PFBCI Gallery"
-        description="Explore campus, chapel worship, lecture hall, and library photographs from Pillars of Fire Bible College International (PFBCI), Lagos and online."
+        description="Browse photographs from the Pillars of Fire Bible College International (PFBCI) convocation — graduating cohorts, certificate presentations, faculty, and campus celebrations in Lagos."
         path="/gallery"
       />
 
       <PageHero
         eyebrow="Campus Media"
         title="PFBCI Gallery"
-        description="A visual window into chapel worship, Scripture lectures, theological study, and online ministerial formation across Pillars of Fire Bible College International."
+        description="A visual celebration of our convocation — graduating ministers, certificate presentations, faculty in full academic regalia, and the campus family of Pillars of Fire Bible College International."
         breadcrumbs={[{ label: 'PFBCI Gallery' }]}
         actions={
           <>
@@ -185,8 +185,8 @@ export function Component() {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
           <SectionHeader
             eyebrow="Photo Highlights"
-            title="Life & Study Across the College"
-            description="Select any photograph below to inspect it in full view, or filter by campus area and academic life."
+            title="Moments From Our Convocation"
+            description="Select any photograph below to inspect it in full view, or filter between the ceremony, our graduates, and faculty."
           />
 
           <div
@@ -233,19 +233,6 @@ export function Component() {
             })}
           </div>
         </div>
-
-        <Card
-          padding="sm"
-          className="mt-6 bg-[var(--color-bg-subtle)] border-blue-200/80 flex flex-col sm:flex-row sm:items-center gap-3"
-        >
-          <div className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg bg-white text-[var(--color-primary)] border border-blue-100">
-            <Info className="size-4" aria-hidden="true" />
-          </div>
-          <p className="text-xs sm:text-sm text-[var(--color-ink-muted)] leading-relaxed">
-            <span className="font-semibold text-[var(--color-ink)]">Representative Campus Preview:</span>{' '}
-            These photographs currently depict typical Nigerian Bible college worship, lecture, and study settings and will be updated with official PFBCI photography as new campus archives are provided.
-          </p>
-        </Card>
 
         {featuredWidePhotos.length > 0 ? (
           <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -322,6 +309,7 @@ export function Component() {
             <img
               src={activePhoto.src}
               alt={activePhoto.alt}
+              referrerPolicy="no-referrer"
               className="max-h-[86vh] w-auto max-w-full rounded-xl object-contain shadow-2xl"
             />
 

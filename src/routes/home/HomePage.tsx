@@ -1,12 +1,13 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, BookOpen, CheckCircle2, PlayCircle } from 'lucide-react';
+import { ArrowRight, BookOpen, Camera, CheckCircle2, PlayCircle } from 'lucide-react';
 import { SITE_CONFIG } from '@/src/content/site';
 import { ACTIVE_LEVELS, PROGRAMS, type Level } from '@/src/content/programs';
 import { PRESIDENT_SPEECH } from '@/src/content/leadership';
 import { AFFILIATIONS_CONTENT } from '@/src/content/affiliations';
 import { FAQ_ITEMS } from '@/src/content/faq';
 import { COLLEGE_VIDEOS } from '@/src/content/videos';
+import { GALLERY_PHOTOS } from '@/src/content/gallery';
 import { PageMeta } from '@/src/lib/seo';
 import { PageSection } from '@/src/app/PageLayout';
 import { LinkButton } from '@/src/components/ui/Button';
@@ -64,6 +65,10 @@ export function Component() {
   const teaserFaqs = FAQ_ITEMS.slice(0, 4);
   const featuredVideo =
     COLLEGE_VIDEOS.find((video) => video.featuredOnHome) || COLLEGE_VIDEOS[0];
+
+  const homeGalleryPhotos = GALLERY_PHOTOS.filter(
+    (photo) => photo.featuredOnHome,
+  ).slice(0, 6);
 
   return (
     <>
@@ -509,6 +514,59 @@ export function Component() {
                   </LinkButton>
                 </div>
               </div>
+            </div>
+          </Reveal>
+        </PageSection>
+      ) : null}
+
+      {/* 11. Gallery Teaser — Convocation Moments */}
+      {homeGalleryPhotos.length > 0 ? (
+        <PageSection variant="canvas">
+          <Reveal>
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5">
+              <SectionHeader
+                eyebrow="Campus Life"
+                title="Moments From Our Convocation"
+                description="A glimpse of graduating ministers, certificate presentations, faculty in full academic regalia, and the campus family celebrating together."
+              />
+              <LinkButton to="/gallery" variant="primary" className="self-start sm:self-auto group/btn">
+                <Camera className="size-4 shrink-0" aria-hidden="true" />
+                <span>View Full Gallery</span>
+                <ArrowRight
+                  className="size-4 shrink-0 transition-transform duration-200 group-hover/btn:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </LinkButton>
+            </div>
+
+            <div className="mt-8 grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4">
+              {homeGalleryPhotos.map((photo) => (
+                <Link
+                  key={photo.id}
+                  to="/gallery"
+                  aria-label={`View ${photo.alt} in the PFBCI gallery`}
+                  className="group relative block aspect-[4/3] overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-subtle)] shadow-[var(--shadow-card)] transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-[var(--shadow-elevated)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
+                >
+                  <img
+                    src={photo.src}
+                    alt={photo.alt}
+                    loading="lazy"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06]"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/35 via-transparent to-transparent"
+                  />
+                </Link>
+              ))}
+            </div>
+
+            <div className="mt-6 flex justify-center sm:hidden">
+              <LinkButton to="/gallery" variant="primary" size="lg">
+                View Full Gallery
+              </LinkButton>
             </div>
           </Reveal>
         </PageSection>

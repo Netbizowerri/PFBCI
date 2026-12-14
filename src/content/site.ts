@@ -98,8 +98,9 @@ export const SITE_CONFIG = {
       'Online & On-Campus Study',
       'Graduates Across the Globe',
     ],
-    image: '/src/assets/images/hero_campus_chapel_1797126739090.jpg',
-    imageAlt: 'Students studying Scripture and theology in the sunlit library and lecture hall at Pillars of Fire Bible College International',
+    image: 'https://res.cloudinary.com/titznrnk/image/upload/v1797238922/PFBCI_1.png',
+    imageAlt:
+      'PFBCI graduates in blue, green, and red academic gowns holding certificates at the college convocation',
   },
   whyPillars: [
     {
