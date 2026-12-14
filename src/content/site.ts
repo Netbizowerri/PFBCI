@@ -273,6 +273,8 @@ export const SITE_CONFIG = {
     { label: 'All Programmes', to: '/programs' },
     { label: 'Admissions Guide', to: '/admissions' },
     { label: 'Online Learning', to: '/online-learning' },
+    { label: 'PFBCI Videos', to: '/videos' },
+    { label: 'PFBCI Gallery', to: '/gallery' },
     { label: 'Affiliations', to: '/affiliations' },
     { label: 'Fees & Payment', to: '/fees-and-payment' },
     { label: 'Request Certificate', to: '/request-certificate' },

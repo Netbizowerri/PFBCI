@@ -16,6 +16,8 @@ const staticRoutes = [
   '/affiliations',
   '/fees-and-payment',
   '/online-learning',
+  '/videos',
+  '/gallery',
   '/contact',
   '/faq',
   '/request-certificate',

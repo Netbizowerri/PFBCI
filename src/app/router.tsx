@@ -53,6 +53,14 @@ export const router = createBrowserRouter([
         lazy: () => import('@/src/routes/online-learning/OnlineLearningPage'),
       },
       {
+        path: 'videos',
+        lazy: () => import('@/src/routes/videos/VideosPage'),
+      },
+      {
+        path: 'gallery',
+        lazy: () => import('@/src/routes/gallery/GalleryPage'),
+      },
+      {
         path: 'contact',
         lazy: () => import('@/src/routes/contact/ContactPage'),
       },

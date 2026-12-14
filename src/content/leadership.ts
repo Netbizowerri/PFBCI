@@ -90,6 +90,21 @@ export const GOVERNING_COUNCIL: LeaderProfile[] = [
       'Ven. Dr. E. O. Fabusoro, Director of Studies at Pillars of Fire Bible College International',
   },
   {
+    name: 'Pastor Adedeji A. Oladapo',
+    role: 'Grand Patron of the College',
+    credentials: 'Ph.D',
+    bio: 'Provides fatherly counsel, spiritual patronage, and strategic institutional support for the college’s ministerial mission worldwide.',
+    expertise: [
+      'Institutional Patronage & Counsel',
+      'Ministerial Mentorship',
+      'Kingdom Stewardship',
+    ],
+    image:
+      'https://res.cloudinary.com/titznrnk/image/upload/v1797228364/Pastor_Adedeji_A._Oladapo_PhD_Grand_Patron_of_The_College.jpg',
+    imageAlt:
+      'Pastor Adedeji A. Oladapo (Ph.D), Grand Patron of Pillars of Fire Bible College International',
+  },
+  {
     name: 'Pastor Elizabeth Adetutu Adekunle',
     role: 'Grand Matron of the College',
     credentials: 'Ph.D',

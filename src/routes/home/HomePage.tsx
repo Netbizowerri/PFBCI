@@ -1,17 +1,19 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, BookOpen, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, BookOpen, CheckCircle2, PlayCircle } from 'lucide-react';
 import { SITE_CONFIG } from '@/src/content/site';
 import { ACTIVE_LEVELS, PROGRAMS, type Level } from '@/src/content/programs';
 import { PRESIDENT_SPEECH } from '@/src/content/leadership';
 import { AFFILIATIONS_CONTENT } from '@/src/content/affiliations';
 import { FAQ_ITEMS } from '@/src/content/faq';
+import { COLLEGE_VIDEOS } from '@/src/content/videos';
 import { PageMeta } from '@/src/lib/seo';
 import { PageSection } from '@/src/app/PageLayout';
 import { LinkButton } from '@/src/components/ui/Button';
 import { Card, SectionHeader } from '@/src/components/ui/Card';
 import { AccordionGroup } from '@/src/components/ui/Accordion';
 import { ProgramCard } from '@/src/components/sections/ProgramCard';
+import { VideoShowcaseCard } from '@/src/components/sections/VideoShowcaseCard';
 import { Reveal } from '@/src/components/ui/MotionPrimitives';
 import { HeroPattern } from '@/src/components/ui/HeroPattern';
 
@@ -60,6 +62,8 @@ export function Component() {
   }, [selectedLevel]);
 
   const teaserFaqs = FAQ_ITEMS.slice(0, 4);
+  const featuredVideo =
+    COLLEGE_VIDEOS.find((video) => video.featuredOnHome) || COLLEGE_VIDEOS[0];
 
   return (
     <>
@@ -453,6 +457,62 @@ export function Component() {
           </div>
         </Reveal>
       </PageSection>
+
+      {/* 10. Featured College Video — Student Testimonials */}
+      {featuredVideo ? (
+        <PageSection variant="subtle">
+          <Reveal>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+              <div className="lg:col-span-7">
+                <VideoShowcaseCard video={featuredVideo} compact />
+              </div>
+
+              <div className="lg:col-span-5">
+                <p className="text-xs font-bold uppercase tracking-wider text-[var(--color-accent)]">
+                  College Videos · {featuredVideo.category}
+                </p>
+                <h2 className="mt-2 text-[var(--text-h2)] font-bold text-[var(--color-ink)] leading-tight">
+                  Hear From Our Students
+                </h2>
+                <p className="mt-3 text-sm sm:text-base text-[var(--color-ink-muted)] leading-relaxed">
+                  {featuredVideo.description}
+                </p>
+
+                <ul className="mt-5 space-y-2.5 text-sm text-[var(--color-ink)]">
+                  <li className="flex items-center gap-2.5">
+                    <CheckCircle2 className="size-4 shrink-0 text-[var(--color-primary)]" aria-hidden="true" />
+                    <span>Real testimonies from Lagos and online students</span>
+                  </li>
+                  <li className="flex items-center gap-2.5">
+                    <CheckCircle2 className="size-4 shrink-0 text-[var(--color-primary)]" aria-hidden="true" />
+                    <span>Sound Biblical teaching paired with practical ministry</span>
+                  </li>
+                  <li className="flex items-center gap-2.5">
+                    <CheckCircle2 className="size-4 shrink-0 text-[var(--color-primary)]" aria-hidden="true" />
+                    <span>Faculty mentorship across Diploma to PhD levels</span>
+                  </li>
+                </ul>
+
+                <div className="mt-7 flex flex-wrap items-center gap-3.5">
+                  <LinkButton
+                    to="/videos"
+                    variant="primary"
+                    size="lg"
+                    className="group/btn hover:-translate-y-0.5 hover:shadow-[var(--shadow-card)] transition-all duration-200"
+                  >
+                    <PlayCircle className="size-4 shrink-0 transition-transform duration-200 group-hover/btn:scale-110" aria-hidden="true" />
+                    <span>View More Videos</span>
+                    <ArrowRight className="size-4 shrink-0 transition-transform duration-200 group-hover/btn:translate-x-0.5" aria-hidden="true" />
+                  </LinkButton>
+                  <LinkButton to="/apply" variant="secondary" size="lg">
+                    Apply Now
+                  </LinkButton>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+        </PageSection>
+      ) : null}
     </>
   );
 }
