@@ -7,12 +7,11 @@
     "dev": "vite --port=3000 --host=0.0.0.0",
     "build": "node scripts/generate-sitemap.mjs && vite build",
     "preview": "vite preview",
-    "clean": "rm -rf dist server.js",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
     "lint": "tsc --noEmit"
   },
   "dependencies": {
     "@fontsource/poppins": "^5.3.1",
-    "@google/genai": "^2.4.0",
     "@tailwindcss/vite": "^4.3.3",
     "@vitejs/plugin-react": "^4.4.0",
     "dotenv": "^17.2.3",

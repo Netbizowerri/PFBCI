@@ -217,9 +217,25 @@ export function Footer() {
         </div>
 
         <div className="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-blue-100/70">
-          <p>
-            © {new Date().getFullYear()} {SITE_CONFIG.name}. All rights reserved. {SITE_CONFIG.registration.number}.
-          </p>
+          <div className="space-y-1.5">
+            <p>
+              © {new Date().getFullYear()} {SITE_CONFIG.name}. All rights reserved. {SITE_CONFIG.registration.number}.
+            </p>
+            <p>
+              Project orchestrated by{' '}
+              <span className="font-semibold text-blue-100/90">
+                {SITE_CONFIG.credits.orchestratedBy}
+              </span>
+              <span aria-hidden="true" className="px-1.5 text-blue-200/50">
+                ·
+              </span>
+              {SITE_CONFIG.credits.role}
+              <span aria-hidden="true" className="px-1.5 text-blue-200/50">
+                ·
+              </span>
+              {SITE_CONFIG.credits.studio}
+            </p>
+          </div>
           <div className="flex flex-wrap items-center gap-5">
             <Link to="/privacy" className="hover:text-white transition-colors">
               Privacy Policy

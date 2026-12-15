@@ -51,3 +51,11 @@ Adding a programme to `PROGRAMS` in `src/content/programs.ts` automatically crea
 ## Deployment
 - **Vercel:** Included `vercel.json` rewrites all routes to `/index.html`. Add `VITE_*` variables in Vercel Project Settings.
 - **cPanel / Apache:** Upload the contents of `dist/` (which includes `public/.htaccess` and `sitemap.xml`) to `public_html/`.
+
+## Credits
+
+**Project orchestrated by Kelechi Nwachukwu**
+Lead Developer — Netbiz Owerri
+
+These credits are stored once in `SITE_CONFIG.credits` (`src/content/site.ts`) and rendered in the site footer.
+

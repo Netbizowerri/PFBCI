@@ -318,6 +318,11 @@ export const SITE_CONFIG = {
       'Quiet study environment with your preferred Bible translation and notebook.',
     ],
   },
+  credits: {
+    orchestratedBy: 'Kelechi Nwachukwu',
+    role: 'Lead Developer',
+    studio: 'Netbiz Owerri',
+  },
   primaryNav: [
     { label: 'About', to: '/about' },
     { label: 'Programs', to: '/programs' },
