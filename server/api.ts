@@ -96,7 +96,7 @@ export function createApiApp(): Express {
   app.set('trust proxy', 1);
   app.use(express.json({ limit: '1mb' }));
 
-  // Baseline security headers (avoid X-Frame-Options so AI Studio preview iframe works cleanly)
+  // Baseline security headers (X-Frame-Options intentionally omitted to allow preview embedding)
   app.use((_req, res, next) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
