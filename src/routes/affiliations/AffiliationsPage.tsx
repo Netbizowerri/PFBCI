@@ -1,7 +1,7 @@
 import { Award } from 'lucide-react';
 import { AFFILIATIONS_CONTENT } from '@/src/content/affiliations';
 import { SITE_CONFIG } from '@/src/content/site';
-import { PageMeta } from '@/src/lib/seo';
+import { PageMeta, JsonLd, buildWebPageJsonLd } from '@/src/lib/seo';
 import { PageHero, PageSection } from '@/src/app/PageLayout';
 import { Card, SectionHeader } from '@/src/components/ui/Card';
 import { LinkButton } from '@/src/components/ui/Button';
@@ -18,10 +18,18 @@ export function Component() {
   return (
     <>
       <PageMeta
-        title="Affiliations & Accreditation"
+        title="Affiliations & Accreditation | PFBCI Bible College Lagos"
         description="Explore Pillars of Fire Bible College International's international university affiliations, official representations, ICAN accreditation, and certificate request policy."
         path="/affiliations"
+        keywords={[
+          'Bible college accreditation Nigeria',
+          'Christian college affiliations Lagos',
+          'ICAN accredited college',
+          'affiliated theological institutions Nigeria',
+          'PFBCI accreditation',
+        ]}
       />
+      <JsonLd data={buildWebPageJsonLd('/affiliations', 'Affiliations & Accreditation', 'International university affiliations, official representations, ICAN accreditation, and certificate request policy of PFBCI.')} />
 
       <PageHero
         eyebrow="Global Partnerships & Recognition"

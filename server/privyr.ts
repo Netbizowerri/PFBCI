@@ -1,16 +1,22 @@
-import { addPrivyrLog, mutateStore, readStore } from './store.ts';
+import {
+  addPrivyrLog,
+  getPrivyrConfig,
+  patchCrmContact,
+  patchCrmContacts,
+  readStore,
+} from './store.ts';
 import { validateSafeWebhookUrl } from './security.ts';
 import type { CrmContact, PrivyrLogRecord } from './types.ts';
 
-function resolvePrivyrSettings() {
-  const store = readStore();
+async function resolvePrivyrSettings() {
+  const config = await getPrivyrConfig();
   const envUrl = process.env.PRIVYR_WEBHOOK_URL?.trim();
-  const webhookUrl = envUrl || store.privyrConfig.webhookUrl.trim();
+  const webhookUrl = envUrl || config.webhookUrl.trim();
   return {
     webhookUrl,
-    authHeaderName: store.privyrConfig.authHeaderName.trim() || 'Authorization',
-    authHeaderValue: store.privyrConfig.authHeaderValue.trim(),
-    autoSyncOnSubmit: store.privyrConfig.autoSyncOnSubmit,
+    authHeaderName: config.authHeaderName.trim() || 'Authorization',
+    authHeaderValue: config.authHeaderValue.trim(),
+    autoSyncOnSubmit: config.autoSyncOnSubmit,
     source: envUrl ? ('env' as const) : ('dashboard' as const),
   };
 }
@@ -68,7 +74,7 @@ export async function syncContactToPrivyr(
   contact: CrmContact,
   action: 'auto_sync' | 'manual_sync',
 ): Promise<PrivyrLogRecord> {
-  const config = resolvePrivyrSettings();
+  const config = await resolvePrivyrSettings();
 
   if (!config.webhookUrl) {
     const log = await addPrivyrLog({
@@ -108,13 +114,10 @@ export async function syncContactToPrivyr(
   );
 
   const now = new Date().toISOString();
-  await mutateStore((store) => {
-    const target = store.crmContacts.find((c) => c.id === contact.id);
-    if (target) {
-      target.privyrSyncStatus = result.ok ? 'synced' : 'failed';
-      target.privyrLastSyncedAt = now;
-    }
-  });
+  await patchCrmContact(contact.id, {
+    privyrSyncStatus: result.ok ? 'synced' : 'failed',
+    privyrLastSyncedAt: now,
+  }).catch(() => null);
 
   return addPrivyrLog({
     action,
@@ -135,8 +138,8 @@ export async function broadcastViaPrivyr(params: {
   message: string;
   channel?: string;
 }): Promise<{ log: PrivyrLogRecord; deliveredCount: number; failedCount: number }> {
-  const store = readStore();
-  const config = resolvePrivyrSettings();
+  const store = await readStore();
+  const config = await resolvePrivyrSettings();
 
   let targets: CrmContact[] = [];
   if (params.audience === 'all') {
@@ -223,17 +226,11 @@ export async function broadcastViaPrivyr(params: {
   }
 
   const now = new Date().toISOString();
-  const targetIds = new Set(targets.map((t) => t.id));
-  await mutateStore((draft) => {
-    for (const c of draft.crmContacts) {
-      if (targetIds.has(c.id)) {
-        c.privyrSyncStatus = deliveredCount > 0 ? 'synced' : 'failed';
-        c.privyrLastSyncedAt = now;
-        if (deliveredCount > 0) {
-          c.lastMessageSentAt = now;
-        }
-      }
-    }
+  const targetIds = targets.map((t) => t.id);
+  await patchCrmContacts(targetIds, {
+    privyrSyncStatus: deliveredCount > 0 ? 'synced' : 'failed',
+    privyrLastSyncedAt: now,
+    ...(deliveredCount > 0 ? { lastMessageSentAt: now } : {}),
   });
 
   const log = await addPrivyrLog({
@@ -251,7 +248,7 @@ export async function broadcastViaPrivyr(params: {
 }
 
 export async function testPrivyrWebhook(): Promise<PrivyrLogRecord> {
-  const config = resolvePrivyrSettings();
+  const config = await resolvePrivyrSettings();
   if (!config.webhookUrl) {
     return addPrivyrLog({
       action: 'test',

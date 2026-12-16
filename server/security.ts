@@ -1,5 +1,53 @@
 import net from 'node:net';
 
+interface RateLimitEntry {
+  count: number;
+  resetAt: number;
+}
+
+/**
+ * Small in-memory fixed-window rate limiter for public endpoints.
+ * Suitable for a single-instance deployment; swap for a shared store if the
+ * API ever runs on more than one instance.
+ */
+export function createRateLimiter(options: { windowMs: number; max: number }): {
+  check: (key: string) => { allowed: boolean; retryAfterSeconds?: number };
+} {
+  const hits = new Map<string, RateLimitEntry>();
+  let lastPrune = Date.now();
+
+  function prune(now: number) {
+    if (now - lastPrune < options.windowMs) return;
+    lastPrune = now;
+    for (const [key, entry] of hits) {
+      if (entry.resetAt <= now) hits.delete(key);
+    }
+  }
+
+  return {
+    check(key: string) {
+      const now = Date.now();
+      prune(now);
+
+      const entry = hits.get(key);
+      if (!entry || entry.resetAt <= now) {
+        hits.set(key, { count: 1, resetAt: now + options.windowMs });
+        return { allowed: true };
+      }
+
+      if (entry.count >= options.max) {
+        return {
+          allowed: false,
+          retryAfterSeconds: Math.max(1, Math.ceil((entry.resetAt - now) / 1000)),
+        };
+      }
+
+      entry.count += 1;
+      return { allowed: true };
+    },
+  };
+}
+
 /**
  * Escapes HTML special characters so untrusted user inputs cannot inject HTML into emails.
  */

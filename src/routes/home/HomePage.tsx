@@ -8,7 +8,7 @@ import { AFFILIATIONS_CONTENT } from '@/src/content/affiliations';
 import { FAQ_ITEMS } from '@/src/content/faq';
 import { COLLEGE_VIDEOS } from '@/src/content/videos';
 import { GALLERY_PHOTOS } from '@/src/content/gallery';
-import { PageMeta } from '@/src/lib/seo';
+import { PageMeta, JsonLd, buildWebPageJsonLd } from '@/src/lib/seo';
 import { PageSection } from '@/src/app/PageLayout';
 import { LinkButton } from '@/src/components/ui/Button';
 import { Card, SectionHeader } from '@/src/components/ui/Card';
@@ -73,10 +73,23 @@ export function Component() {
   return (
     <>
       <PageMeta
-        title="Pillars of Fire Bible College International | Lagos & Online"
-        description="Train and be equipped for global ministry at Pillars of Fire Bible College International (PFBCI), Lagos. Accredited online and on-campus Diplomas, Degrees, Master's, and Doctorates."
+        title="Pillars of Fire Bible College International | Accredited Bible College in Lagos, Nigeria"
+        description="Pillars of Fire Bible College International (PFBCI) is an accredited Christian college in Egan Igando, Lagos, Nigeria. Offering online and on-campus Diplomas, Bachelor's, Master's, Doctorates, and PhD in theology and ministry. Apply today."
         path="/"
+        keywords={[
+          'Bible college Lagos',
+          'Christian college Nigeria',
+          'online Bible college',
+          'theology school Nigeria',
+          'ministry training Lagos',
+          'accredited Bible college',
+          'Christian university Lagos',
+          'pastoral training Nigeria',
+          'seminary online',
+          'PFBCI',
+        ]}
       />
+      <JsonLd data={buildWebPageJsonLd('/', 'Pillars of Fire Bible College International', 'Accredited Christian college in Egan Igando, Lagos, Nigeria offering online and on-campus Diplomas to PhD in theology and ministry.')} />
 
       {/* 1. Hero Section */}
       <section className="relative overflow-hidden bg-[var(--color-bg-navy)] text-white border-b border-white/10">

@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { Award, Search, X } from 'lucide-react';
 import { ACTIVE_LEVELS, LEVEL_META, PROGRAMS, type Level } from '@/src/content/programs';
 import { SITE_CONFIG } from '@/src/content/site';
-import { PageMeta } from '@/src/lib/seo';
+import { PageMeta, JsonLd, buildWebPageJsonLd } from '@/src/lib/seo';
 import { PageHero, PageSection } from '@/src/app/PageLayout';
 import { ProgramCard } from '@/src/components/sections/ProgramCard';
 import { Card } from '@/src/components/ui/Card';
@@ -67,10 +67,20 @@ export function Component() {
   return (
     <>
       <PageMeta
-        title="Academic Programmes"
+        title="Academic Programmes | Diploma to PhD in Theology"
         description={`Explore all ${PROGRAMS.length} accredited online and on-campus Diploma, Bachelor, Master's, Doctorate, and PhD programmes at Pillars of Fire Bible College International.`}
         path="/programs"
+        keywords={[
+          'Bible college programmes Lagos',
+          'Christian college courses Nigeria',
+          'Diploma in Theology Nigeria',
+          'Bachelor of Theology online',
+          'Master of Divinity Nigeria',
+          'PhD Theology Lagos',
+          'accredited theological programmes',
+        ]}
       />
+      <JsonLd data={buildWebPageJsonLd('/programs', 'Academic Programmes', `Explore all ${PROGRAMS.length} accredited online and on-campus Diploma, Bachelor, Master's, Doctorate, and PhD programmes at Pillars of Fire Bible College International.`)} />
 
       <PageHero
         eyebrow="Curriculum Catalogue"

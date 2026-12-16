@@ -21,9 +21,25 @@ npm run dev
 Open `http://localhost:3000`.
 
 ### Scripts
-- `npm run dev` — Start local Vite dev server on port 3000
-- `npm run lint` — TypeScript strict type-checking (`tsc --noEmit`)
-- `npm run build` — Generates `public/sitemap.xml` from `src/content/programs.ts` and builds `dist/`
+- `npm run dev` – Start local Vite dev server on port 3000
+- `npm run lint` – TypeScript strict type-checking (`tsc --noEmit`)
+- `npm run build` – Generates `public/sitemap.xml` from `src/content/programs.ts` and builds `dist/`
+- `npm run appwrite:setup` – Idempotently provisions the Appwrite database, tables, columns, and indexes
+
+## Appwrite Backend
+
+All onsite form submissions (applications, contact enquiries, payment confirmations, certificate requests, newsletter sign-ups), CRM contacts, analytics events, email logs, Privyr logs, and settings are persisted in [Appwrite](https://appwrite.io) TablesDB. Admin sign-in is verified against Appwrite Auth.
+
+1. Create a project at Appwrite Cloud and add a server API key with TablesDB and Users scopes to `.env`:
+   - `APPWRITE_ENDPOINT` (e.g. `https://fra.cloud.appwrite.io/v1`)
+   - `APPWRITE_PROJECT_ID`
+   - `APPWRITE_API_KEY` (server-side only — never prefix with `VITE_`)
+   - `APPWRITE_DATABASE_ID` (e.g. `PFBCI`)
+   - `APPWRITE_ADMIN_EMAIL` (email of the admin account)
+   - `SESSION_SECRET` (random string used to sign admin session tokens)
+2. Run `npm run appwrite:setup` to create the database, tables, columns, and indexes. Re-run it after pulling changes that add schema fields or indexes.
+3. In Appwrite Console → **Auth → Users**, create a user with the email in `APPWRITE_ADMIN_EMAIL` and a strong password, and add the `admin` label (or sign in with an account whose email matches `APPWRITE_ADMIN_EMAIL`). Only users with the `admin` label or that email can access `/api/admin/*`.
+4. Sign in at `/adminlogin` with that email and password.
 
 ## Formspree Configuration
 Create five forms in your [Formspree](https://formspree.io) dashboard and add their URLs to `.env`:

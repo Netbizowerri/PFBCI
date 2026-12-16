@@ -1,5 +1,5 @@
 import { PRESIDENT_SPEECH } from '@/src/content/leadership';
-import { PageMeta } from '@/src/lib/seo';
+import { PageMeta, JsonLd, buildWebPageJsonLd } from '@/src/lib/seo';
 import { PageHero, PageSection } from '@/src/app/PageLayout';
 import { LinkButton } from '@/src/components/ui/Button';
 
@@ -7,10 +7,17 @@ export function Component() {
   return (
     <>
       <PageMeta
-        title="President's Welcome"
+        title="President's Welcome | Prof. Samuel Oluwatoyin Ibitoye PFBCI"
         description="Read the official welcome address from Prof. Samuel Oluwatoyin Ibitoye, President of Pillars of Fire Bible College International, Lagos."
         path="/president"
+        keywords={[
+          'PFBCI President welcome address',
+          'Bible college president Lagos Nigeria',
+          'Prof Samuel Oluwatoyin Ibitoye',
+          'Christian college leadership',
+        ]}
       />
+      <JsonLd data={buildWebPageJsonLd('/president', "President's Welcome", "Official welcome address from Prof. Samuel Oluwatoyin Ibitoye, President of Pillars of Fire Bible College International, Lagos.")} />
 
       <PageHero
         eyebrow="Office of the President"

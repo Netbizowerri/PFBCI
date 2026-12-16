@@ -242,9 +242,16 @@ export function Component() {
   return (
     <>
       <PageMeta
-        title="Online Application"
+        title="Online Application | Apply to PFBCI Bible College Lagos"
         description="Apply online to Pillars of Fire Bible College International (PFBCI), Lagos. Complete the 4-step ministerial admissions form for online or on-campus study."
         path="/apply"
+        keywords={[
+          'online Bible college application',
+          'apply to Bible college Lagos',
+          'Christian college application form',
+          'ministry training application',
+          'PFBCI online application',
+        ]}
       />
 
       <PageHero

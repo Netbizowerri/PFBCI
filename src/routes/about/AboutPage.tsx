@@ -3,7 +3,7 @@ import { Award, User } from 'lucide-react';
 import { SITE_CONFIG } from '@/src/content/site';
 import { GOVERNING_COUNCIL } from '@/src/content/leadership';
 import { AFFILIATIONS_CONTENT } from '@/src/content/affiliations';
-import { PageMeta } from '@/src/lib/seo';
+import { PageMeta, JsonLd, buildWebPageJsonLd } from '@/src/lib/seo';
 import { PageHero, PageSection } from '@/src/app/PageLayout';
 import { Card, SectionHeader } from '@/src/components/ui/Card';
 import { LinkButton } from '@/src/components/ui/Button';
@@ -38,10 +38,18 @@ export function Component() {
   return (
     <>
       <PageMeta
-        title="About the College"
-        description="Learn about Pillars of Fire Bible College International (PFBCI), Lagos — our history, vision, mission, leadership, CAC registration (RC 7031485), and ICAN accreditation."
+        title="About Pillars of Fire Bible College International | Lagos, Nigeria"
+        description="Learn about Pillars of Fire Bible College International (PFBCI) in Egan Igando, Lagos — our history, vision, mission, leadership, CAC registration (RC 7031485), ICAN accreditation, and core values."
         path="/about"
+        keywords={[
+          'About PFBCI',
+          'Bible college Lagos Nigeria',
+          'Christian college history',
+          'ICAN accredited college',
+          'CAC registered college Nigeria',
+        ]}
       />
+      <JsonLd data={buildWebPageJsonLd('/about', 'About Pillars of Fire Bible College International', 'Institutional profile of PFBCI — history, vision, mission, leadership, CAC registration, and ICAN accreditation.')} />
 
       <PageHero
         eyebrow="Institutional Profile"

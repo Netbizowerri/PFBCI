@@ -45,9 +45,17 @@ export function Component() {
   return (
     <>
       <PageMeta
-        title={program.title}
+        title={`${program.title} | PFBCI Bible College Lagos`}
         description={`${program.title} (${formatDuration(program.durationMonths)}) at Pillars of Fire Bible College International, Lagos — online and on-campus. ${program.summary}`}
         path={`/programs/${program.slug}`}
+        keywords={[
+          program.title,
+          'Bible college programme Lagos',
+          'Christian college course Nigeria',
+          'theological study Lagos',
+          'ministry training programme',
+          'PFBCI',
+        ]}
       />
       <JsonLd data={buildCourseJsonLd(program)} />
       <JsonLd

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { FAQ_CATEGORIES, FAQ_ITEMS, type FaqCategory } from '@/src/content/faq';
-import { PageMeta, JsonLd, buildFaqJsonLd } from '@/src/lib/seo';
+import { PageMeta, JsonLd, buildFaqJsonLd, buildWebPageJsonLd } from '@/src/lib/seo';
 import { PageHero, PageSection } from '@/src/app/PageLayout';
 import { AccordionGroup } from '@/src/components/ui/Accordion';
 import { LinkButton } from '@/src/components/ui/Button';
@@ -14,10 +14,17 @@ export function Component() {
   return (
     <>
       <PageMeta
-        title="Frequently Asked Questions"
+        title="FAQ | PFBCI Bible College Lagos"
         description="Answers to common questions about PFBCI admissions, programmes, Providus Bank tuition transfer, international affiliated certificates, and online classes."
         path="/faq"
+        keywords={[
+          'PFBCI FAQ',
+          'Bible college FAQ Nigeria',
+          'Christian college admissions questions',
+          'online Bible college FAQ',
+        ]}
       />
+      <JsonLd data={buildWebPageJsonLd('/faq', 'FAQ', 'Answers to common questions about PFBCI admissions, programmes, tuition transfer, affiliated certificates, and online classes.')} />
       <JsonLd data={buildFaqJsonLd(FAQ_ITEMS)} />
 
       <PageHero

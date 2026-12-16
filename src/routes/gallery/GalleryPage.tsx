@@ -158,9 +158,15 @@ export function Component() {
   return (
     <>
       <PageMeta
-        title="PFBCI Gallery"
+        title="PFBCI Gallery | Convocation Photos Lagos"
         description="Browse photographs from the Pillars of Fire Bible College International (PFBCI) convocation — graduating cohorts, certificate presentations, faculty, and campus celebrations in Lagos."
         path="/gallery"
+        keywords={[
+          'Bible college gallery Lagos',
+          'Christian college convocation photos Nigeria',
+          'PFBCI photo gallery',
+          'theology college campus images',
+        ]}
       />
 
       <PageHero

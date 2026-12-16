@@ -45,7 +45,7 @@ export function Component() {
     setErrorMessage('');
 
     if (!identifier.trim() || !password) {
-      setErrorMessage('Please enter your email or username and password.');
+      setErrorMessage('Please enter your admin email and password.');
       return;
     }
 
@@ -96,20 +96,20 @@ export function Component() {
                 htmlFor="admin-identifier"
                 className="block text-sm font-medium text-[#1D2327] mb-1.5"
               >
-                Email Address or Username
+                Admin Email
               </label>
               <input
                 id="admin-identifier"
                 name="identifier"
-                type="text"
-                autoComplete="username"
+                type="email"
+                autoComplete="email"
                 autoCapitalize="none"
                 autoCorrect="off"
                 spellCheck={false}
                 required
                 value={identifier}
                 onChange={(e) => setIdentifier(e.target.value)}
-                placeholder="Enter email or username"
+                placeholder="Enter admin email"
                 className="w-full rounded-sm border border-[#8C8F94] bg-white px-3 py-2.5 min-h-[44px] text-sm text-[#1D2327] placeholder:text-[#8C8F94] focus:border-[#2271B1] focus:outline-none focus:ring-1 focus:ring-[#2271B1]"
               />
             </div>

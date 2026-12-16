@@ -6,7 +6,7 @@ import { contactSchema, type ContactFormValues } from '@/src/forms/schemas';
 import { useFormspreeAction, SubmitStatusButton } from '@/src/forms/useFormspree';
 import { buildWhatsAppUrl } from '@/src/lib/format';
 import { trackEvent } from '@/src/lib/analytics';
-import { PageMeta } from '@/src/lib/seo';
+import { PageMeta, JsonLd, buildWebPageJsonLd } from '@/src/lib/seo';
 import { PageHero, PageSection } from '@/src/app/PageLayout';
 import { Card, SectionHeader } from '@/src/components/ui/Card';
 import { HoneypotField, SelectField, TextareaField, TextField } from '@/src/components/ui/Field';
@@ -55,10 +55,17 @@ export function Component() {
   return (
     <>
       <PageMeta
-        title="Contact Admissions"
+        title="Contact Admissions | PFBCI Bible College Lagos"
         description="Contact Pillars of Fire Bible College International in Egan Igando, Lagos via online enquiry form, email, phone, or WhatsApp."
         path="/contact"
+        keywords={[
+          'contact Bible college Lagos',
+          'Christian college admissions office Nigeria',
+          'PFBCI admissions contact',
+          'Bible college enquiry form Nigeria',
+        ]}
       />
+      <JsonLd data={buildWebPageJsonLd('/contact', 'Contact Admissions', 'Contact PFBCI Admissions Office in Egan Igando, Lagos via online enquiry form, email, phone, or WhatsApp.')} />
 
       <PageHero
         eyebrow="Get in Touch"

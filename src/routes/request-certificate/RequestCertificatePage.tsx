@@ -38,9 +38,15 @@ export function Component() {
   return (
     <>
       <PageMeta
-        title="Request Affiliated Certificate"
+        title="Request Affiliated Certificate | PFBCI Bible College"
         description="PFBCI graduates may request a graduation certificate from our international affiliated universities using this official request form."
         path="/request-certificate"
+        keywords={[
+          'request certificate Bible college Nigeria',
+          'Christian college certificate request Lagos',
+          'theological certificate affiliated university',
+          'PFBCI certificate request',
+        ]}
       />
 
       <PageHero

@@ -1,7 +1,31 @@
+# PFBCI Robots.txt — Pillars of Fire Bible College International (pfbci.org.ng)
+
 User-agent: *
 Allow: /
 Disallow: /apply/success
 Disallow: /adminlogin
 Disallow: /admin
+
+# Allow AI search engine crawlers for GEO visibility
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: GPTBot
+Allow: /
 
 Sitemap: https://pfbci.org.ng/sitemap.xml

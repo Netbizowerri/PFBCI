@@ -1,7 +1,7 @@
 import { SITE_CONFIG } from '@/src/content/site';
 import { ACTIVE_LEVELS, LEVEL_META, PROGRAMS } from '@/src/content/programs';
 import { formatNGN } from '@/src/lib/format';
-import { PageMeta } from '@/src/lib/seo';
+import { PageMeta, JsonLd, buildWebPageJsonLd } from '@/src/lib/seo';
 import { PageHero, PageSection } from '@/src/app/PageLayout';
 import { Card, SectionHeader } from '@/src/components/ui/Card';
 import { LinkButton } from '@/src/components/ui/Button';
@@ -10,10 +10,18 @@ export function Component() {
   return (
     <>
       <PageMeta
-        title="Admissions Guide"
+        title="Admissions Guide | Apply to PFBCI Bible College Lagos"
         description="Learn how to apply to Pillars of Fire Bible College International, general entry requirements, study durations, online and on-campus study modes, and key admissions information."
         path="/admissions"
+        keywords={[
+          'Bible college admissions Lagos',
+          'Christian college application Nigeria',
+          'online Bible college admissions',
+          'ministry training entry requirements',
+          'PFBCI application process',
+        ]}
       />
+      <JsonLd data={buildWebPageJsonLd('/admissions', 'Admissions Guide', 'How to apply to PFBCI — entry requirements, study durations, online and on-campus study modes, and key admissions information.')} />
 
       <PageHero
         eyebrow="Admissions"

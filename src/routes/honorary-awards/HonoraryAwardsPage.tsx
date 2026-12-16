@@ -48,9 +48,15 @@ export function Component() {
   return (
     <>
       <PageMeta
-        title="Honorary Awards & Inductions"
+        title="Honorary Awards & Inductions | PFBCI Bible College Lagos"
         description="Learn about Pillars of Fire Bible College International Honorary Awards & Inductions, honouring worthy ministers of God and distinguished sons and daughters of society."
         path="/honorary-awards"
+        keywords={[
+          'honorary awards Bible college Nigeria',
+          'Christian college honorary degree Lagos',
+          'ministerial recognition PFBCI',
+          'honorary induction theology college',
+        ]}
       />
 
       <PageHero

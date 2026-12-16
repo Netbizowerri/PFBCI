@@ -7,7 +7,7 @@ import { paymentConfirmationSchema, type PaymentConfirmationValues } from '@/src
 import { useFormspreeAction, SubmitStatusButton } from '@/src/forms/useFormspree';
 import { formatNGN } from '@/src/lib/format';
 import { trackEvent } from '@/src/lib/analytics';
-import { PageMeta } from '@/src/lib/seo';
+import { PageMeta, JsonLd, buildWebPageJsonLd } from '@/src/lib/seo';
 import { PageHero, PageSection } from '@/src/app/PageLayout';
 import { Card, SectionHeader } from '@/src/components/ui/Card';
 import { CopyButton } from '@/src/components/ui/CopyButton';
@@ -47,10 +47,18 @@ export function Component() {
   return (
     <>
       <PageMeta
-        title="Fees & Bank Transfer Payment"
+        title="Fees & Bank Transfer Payment | PFBCI Bible College Lagos"
         description="Official Providus Bank Plc transfer details for Pillars of Fire Bible College International tuition, scam-awareness guidance, and payment confirmation form."
         path="/fees-and-payment"
+        keywords={[
+          'Bible college tuition fees Nigeria',
+          'Christian college payment Lagos',
+          'Providus Bank Bible college',
+          'ministry training tuition Nigeria',
+          'PFBCI fees payment',
+        ]}
       />
+      <JsonLd data={buildWebPageJsonLd('/fees-and-payment', 'Fees & Bank Transfer Payment', 'Official Providus Bank Plc transfer details for PFBCI tuition, scam-awareness guidance, and payment confirmation form.')} />
 
       <PageHero
         eyebrow="Tuition & Transfers"

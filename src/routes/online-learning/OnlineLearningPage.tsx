@@ -1,5 +1,5 @@
 import { SITE_CONFIG } from '@/src/content/site';
-import { PageMeta } from '@/src/lib/seo';
+import { PageMeta, JsonLd, buildWebPageJsonLd } from '@/src/lib/seo';
 import { PageHero, PageSection } from '@/src/app/PageLayout';
 import { Card, SectionHeader } from '@/src/components/ui/Card';
 import { LinkButton } from '@/src/components/ui/Button';
@@ -10,10 +10,18 @@ export function Component() {
   return (
     <>
       <PageMeta
-        title="Online & On-Campus Learning"
+        title="Online & On-Campus Learning | PFBCI Bible College"
         description="Compare online distance study for diaspora and working ministers with on-campus lectures at Pillars of Fire Bible College International in Egan Igando, Lagos."
         path="/online-learning"
+        keywords={[
+          'online Bible college Nigeria',
+          'online theology school Lagos',
+          'distance learning Bible college',
+          'online ministerial training Nigeria',
+          'PFBCI online learning',
+        ]}
       />
+      <JsonLd data={buildWebPageJsonLd('/online-learning', 'Online & On-Campus Learning', 'Compare online distance study for diaspora and working ministers with on-campus lectures at PFBCI in Lagos, Nigeria.')} />
 
       <PageHero
         eyebrow="Study Modes"

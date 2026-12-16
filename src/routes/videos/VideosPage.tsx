@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ArrowRight, Video } from 'lucide-react';
 import { COLLEGE_VIDEOS, type VideoCategory } from '@/src/content/videos';
-import { PageMeta } from '@/src/lib/seo';
+import { PageMeta, JsonLd, buildWebPageJsonLd } from '@/src/lib/seo';
 import { PageHero, PageSection } from '@/src/app/PageLayout';
 import { Card, SectionHeader } from '@/src/components/ui/Card';
 import { LinkButton } from '@/src/components/ui/Button';
@@ -19,9 +19,15 @@ export function Component() {
   return (
     <>
       <PageMeta
-        title="PFBCI Videos"
+        title="PFBCI Videos | Student Testimonials Lagos"
         description="Watch student testimonials and official college recordings from Pillars of Fire Bible College International (PFBCI), Lagos and online."
         path="/videos"
+        keywords={[
+          'Bible college videos Lagos',
+          'Christian college student testimonials Nigeria',
+          'PFBCI video gallery',
+          'theology college media',
+        ]}
       />
 
       <PageHero
