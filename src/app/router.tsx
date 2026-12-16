@@ -93,4 +93,14 @@ export const router = createBrowserRouter([
       },
     ],
   },
+  {
+    path: '/adminlogin',
+    errorElement: <RouteErrorBoundary />,
+    lazy: () => import('@/src/routes/admin/AdminLoginPage'),
+  },
+  {
+    path: '/admin',
+    errorElement: <RouteErrorBoundary />,
+    lazy: () => import('@/src/routes/admin/AdminDashboardPage'),
+  },
 ]);

@@ -2,6 +2,7 @@ import { Component, Suspense, type ReactNode } from 'react';
 import { RouterProvider } from 'react-router-dom';
 import { MotionConfig } from 'motion/react';
 import { router } from '@/src/app/router';
+import { AdminAuthProvider } from '@/src/app/AdminAuthContext';
 import { RouteLoadingFallback } from '@/src/components/ui/RouteLoadingFallback';
 
 interface RootErrorBoundaryState {
@@ -46,11 +47,13 @@ class RootErrorBoundary extends Component<{ children: ReactNode }, RootErrorBoun
 export default function App() {
   return (
     <RootErrorBoundary>
-      <MotionConfig reducedMotion="user">
-        <Suspense fallback={<RouteLoadingFallback />}>
-          <RouterProvider router={router} />
-        </Suspense>
-      </MotionConfig>
+      <AdminAuthProvider>
+        <MotionConfig reducedMotion="user">
+          <Suspense fallback={<RouteLoadingFallback />}>
+            <RouterProvider router={router} />
+          </Suspense>
+        </MotionConfig>
+      </AdminAuthProvider>
     </RootErrorBoundary>
   );
 }

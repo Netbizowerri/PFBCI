@@ -1,7 +1,7 @@
 import { useActionState, useRef } from 'react';
 import { useFormStatus } from 'react-dom';
 import { z } from 'zod';
-import { submitToFormspree, type FormEndpointKey } from './formspree';
+import { submitToFormspree, type FormEndpointKey, type FormSubmissionMeta } from './formspree';
 
 export interface FormActionState<TValues extends Record<string, unknown>> {
   status: 'idle' | 'success' | 'error';
@@ -15,6 +15,7 @@ export function useFormspreeAction<TValues extends Record<string, unknown>>(opti
   schema: z.ZodType<TValues>;
   buildSubject: (values: TValues) => string;
   getReplyTo?: (values: TValues) => string | undefined;
+  getMeta?: (values: TValues) => FormSubmissionMeta | undefined;
   onSuccess?: (values: TValues) => void;
 }) {
   const isSubmittingRef = useRef(false);
@@ -57,6 +58,7 @@ export function useFormspreeAction<TValues extends Record<string, unknown>>(opti
           parsed.data,
           options.buildSubject(parsed.data),
           options.getReplyTo ? options.getReplyTo(parsed.data) : undefined,
+          options.getMeta ? options.getMeta(parsed.data) : undefined,
         );
 
         if (result.ok) {

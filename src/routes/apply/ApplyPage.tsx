@@ -138,6 +138,14 @@ export function Component() {
       return `New Application: ${prog?.title || formValues.programSlug} | ${formValues.fullName} (${referenceRef.current})`;
     },
     getReplyTo: (formValues) => formValues.email,
+    getMeta: (formValues) => {
+      const prog = getProgramBySlug(formValues.programSlug);
+      return {
+        referenceNumber: referenceRef.current,
+        programTitle: prog?.title || formValues.programSlug,
+        formFeeNGN: LEVEL_META[formValues.level].formFeeNGN,
+      };
+    },
     onSuccess: (formValues) => {
       const prog = getProgramBySlug(formValues.programSlug);
       trackEvent('apply_submit', { program: formValues.programSlug, mode: formValues.mode });
@@ -720,7 +728,7 @@ export function Component() {
                   <CheckboxField
                     name="consent"
                     required
-                    label="I confirm that the details entered above are accurate and consent to Pillars of Fire Bible College International processing my application via Formspree."
+                    label="I confirm that the details entered above are accurate and consent to Pillars of Fire Bible College International processing my application."
                     checked={Boolean(values.consent)}
                     onChange={(checked) => updateField('consent', checked as true)}
                     error={mergedErrors.consent}

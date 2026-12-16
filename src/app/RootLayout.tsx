@@ -4,11 +4,17 @@ import { Header } from '@/src/components/layout/Header';
 import { Footer } from '@/src/components/layout/Footer';
 import { FloatingActions } from '@/src/components/layout/FloatingActions';
 import { JsonLd, buildOrganizationJsonLd } from '@/src/lib/seo';
+import { trackPageView } from '@/src/lib/analytics';
 
 export function RootLayout() {
   const location = useLocation();
   const isInitialMount = useRef(true);
   const mainRef = useRef<HTMLElement>(null);
+
+  // Track public website page views for Admin Dashboard analytics
+  useEffect(() => {
+    trackPageView(location.pathname);
+  }, [location.pathname]);
 
   // Move focus cleanly to the main heading on route changes for screen-reader and keyboard users
   useEffect(() => {
