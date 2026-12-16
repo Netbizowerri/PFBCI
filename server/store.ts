@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import type {
@@ -13,7 +14,20 @@ import type {
   StoreData,
 } from './types.ts';
 
-const DATA_DIR = path.resolve(process.cwd(), 'data');
+function resolveDataDir(): string {
+  if (process.env.VERCEL === '1') {
+    return path.join(os.tmpdir(), 'pfbci-data');
+  }
+  const localDir = path.resolve(process.cwd(), 'data');
+  try {
+    fs.mkdirSync(localDir, { recursive: true });
+    return localDir;
+  } catch {
+    return path.join(os.tmpdir(), 'pfbci-data');
+  }
+}
+
+const DATA_DIR = resolveDataDir();
 const STORE_PATH = path.join(DATA_DIR, 'pfbci-db.json');
 
 function createDefaultStore(): StoreData {

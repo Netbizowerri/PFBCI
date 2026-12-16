@@ -68,8 +68,11 @@ export function verifyAdminCredentials(identifier: string, password: string): {
   const envPassword = process.env.ADMIN_PASSWORD?.trim();
   const expectedUsername = envUsername || DEFAULT_ADMIN_USERNAME;
 
-  const trimmedIdentifier = identifier.trim();
-  const usernameMatches = safeEqualText(trimmedIdentifier, expectedUsername);
+  const normalizedInput = identifier.trim().replace(/\s+/g, ' ').toLowerCase();
+  const normalizedExpected = expectedUsername.trim().replace(/\s+/g, ' ').toLowerCase();
+  const matchesUsername = safeEqualText(normalizedInput, normalizedExpected);
+  const matchesDefaultEmail = !envUsername && safeEqualText(normalizedInput, 'admissions@pfbci.org.ng');
+  const usernameMatches = matchesUsername || matchesDefaultEmail;
 
   let passwordMatches = false;
   if (envPassword) {

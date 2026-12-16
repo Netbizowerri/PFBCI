@@ -37,6 +37,14 @@ export function AdminAuthProvider({ children }: { children: ReactNode }) {
         },
         body: JSON.stringify({ identifier, password }),
       });
+      const contentType = response.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        return {
+          ok: false,
+          message: `Authentication API returned HTTP ${response.status} (${contentType || 'non-JSON'}). Please ensure the backend server is running.`,
+        };
+      }
+
       const data = (await response.json().catch(() => ({}))) as {
         ok?: boolean;
         token?: string;
